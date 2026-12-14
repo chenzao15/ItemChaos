@@ -1,0 +1,60 @@
+plugins {
+    id 'fabric-loom' version '1.7.4'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    // Loom adds the Minecraft / Fabric repositories automatically.
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    // Mojang mappings are shared with the NeoForge build so both jars run the same sources.
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java', '../common/src/main/java']
+        }
+        resources {
+            srcDirs = ['src/main/resources', '../common/src/main/resources']
+        }
+    }
+}
+
+loom {
+    mixin {
+        defaultRefmapName = 'itemchaos.refmap.json'
+    }
+    runs {
+        // Dev-only convenience: boot straight into a world so the runtime checks can
+        // drive chat commands without clicking through the title screen.
+        clientTest {
+            client()
+            // Fixed username keeps the player UUID (and therefore the inventory) stable
+            // across dev launches.
+            programArgs("--quickPlaySingleplayer", "New World", "--username", "ItemChaosDev")
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+    withSourcesJar()
+}

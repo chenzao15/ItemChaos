@@ -1,0 +1,49 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+version = project.findProperty('mod_version') ?: '1.0.0'
+group = 'com.dafeiyu.itemchaos'
+
+base {
+    archivesName = 'itemchaos-neoforge'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = '21.1.232'
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+    }
+
+    mods {
+        itemchaos {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+// Both loaders compile the same Mojang-mapped sources from ../../common.
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java', '../common/src/main/java']
+        }
+        resources {
+            srcDirs = ['src/main/resources', '../common/src/main/resources']
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}

@@ -1,0 +1,34 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "itemchaos"
+version = "0.9.14-beta"
+displayName = "随机幻觉"
+authors = "TukiMei_Sou"
+logoFile = "assets/itemchaos/icon.png"
+description = '''
+Randomizes the visual models and the sounds of every item while keeping all real
+effects, attributes, enchantments and behavior intact. Items are grouped into
+categories (tools, weapons, armor, food, potions, blocks, spawn eggs, buckets,
+materials, misc) and every category can be switched on or off at runtime with
+/itemchaos category <id> on|off. Client-side only.
+'''
+
+[[mixins]]
+config = "itemchaos.mixins.json"
+
+[[dependencies.itemchaos]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.232,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.itemchaos]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "AFTER"
+side = "BOTH"

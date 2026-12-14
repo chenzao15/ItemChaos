@@ -1,0 +1,46 @@
+J:\DaFEIYU\itemchaos\common\src\main\java\com\dafeiyu\itemchaos\mixin\client\ClientLevelSoundMixin.java:1: 错误: 非法字符: '\ufeff'
+﻿package com.dafeiyu.itemchaos.mixin.client;
+^
+J:\DaFEIYU\itemchaos\common\src\main\java\com\dafeiyu\itemchaos\mixin\client\ClientLevelSoundMixin.java:1: 错误: 需要 class、interface、enum 或 record
+﻿package com.dafeiyu.itemchaos.mixin.client;
+         ^
+J:\DaFEIYU\itemchaos\common\src\main\java\com\dafeiyu\itemchaos\mixin\client\ClientLevelSoundMixin.java:3: 错误: 需要 class、interface、enum 或 record
+import org.spongepowered.asm.mixin.Mixin;
+^
+J:\DaFEIYU\itemchaos\common\src\main\java\com\dafeiyu\itemchaos\mixin\client\ClientLevelSoundMixin.java:4: 错误: 需要 class、interface、enum 或 record
+import org.spongepowered.asm.mixin.injection.At;
+^
+J:\DaFEIYU\itemchaos\common\src\main\java\com\dafeiyu\itemchaos\mixin\client\ClientLevelSoundMixin.java:5: 错误: 需要 class、interface、enum 或 record
+import org.spongepowered.asm.mixin.injection.Redirect;
+^
+J:\DaFEIYU\itemchaos\common\src\main\java\com\dafeiyu\itemchaos\mixin\client\ClientLevelSoundMixin.java:7: 错误: 需要 class、interface、enum 或 record
+import com.dafeiyu.itemchaos.EntityChaosState;
+^
+J:\DaFEIYU\itemchaos\common\src\main\java\com\dafeiyu\itemchaos\mixin\client\ClientLevelSoundMixin.java:9: 错误: 需要 class、interface、enum 或 record
+import net.minecraft.client.multiplayer.ClientLevel;
+^
+J:\DaFEIYU\itemchaos\common\src\main\java\com\dafeiyu\itemchaos\mixin\client\ClientLevelSoundMixin.java:10: 错误: 需要 class、interface、enum 或 record
+import net.minecraft.client.resources.sounds.EntityBoundSoundInstance;
+^
+J:\DaFEIYU\itemchaos\common\src\main\java\com\dafeiyu\itemchaos\mixin\client\ClientLevelSoundMixin.java:11: 错误: 需要 class、interface、enum 或 record
+import net.minecraft.sounds.SoundEvent;
+^
+J:\DaFEIYU\itemchaos\common\src\main\java\com\dafeiyu\itemchaos\mixin\client\ClientLevelSoundMixin.java:12: 错误: 需要 class、interface、enum 或 record
+import net.minecraft.sounds.SoundSource;
+^
+J:\DaFEIYU\itemchaos\common\src\main\java\com\dafeiyu\itemchaos\mixin\client\ClientLevelSoundMixin.java:13: 错误: 需要 class、interface、enum 或 record
+import net.minecraft.world.entity.Entity;
+^
+11 个错误
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':fabric:compileJava'.
+> Compilation failed; see the compiler error output for details.
+
+* Try:
+> Run with --info option to get more log output.
+> Run with --scan to get full insights.
+
+BUILD FAILED in 1s

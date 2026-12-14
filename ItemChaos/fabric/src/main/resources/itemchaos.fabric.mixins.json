@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.dafeiyu.itemchaos.mixin.client",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "itemchaos.refmap.json",
+  "client": [
+    "ItemRendererMixin",
+    "ItemStackSoundMixin",
+    "ItemModelShaperMixin",
+    "EntityRenderDispatcherMixin",
+
+    "EntitySoundMixin",
+    "WalkAnimationStateAccessor",
+    "BlockModelShaperMixin",
+    "ParticleEngineMixin",
+    "ServerPlayerGameModeMixin",
+    "ServerPlayerDeathMixin",
+    "ItemUseDurationMixin",
+    "ItemUseAnimationMixin",
+    "MinecraftMixin",
+    "MushroomCompletionMixin",
+    "GuiMixin",
+    "ClientLevelPlaySoundMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
