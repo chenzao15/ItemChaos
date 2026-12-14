@@ -1,6 +1,6 @@
 # 随机幻觉（ItemChaos）
 
-纯客户端模组：**把物品、实体、方块、粒子的外观和声音全部随机打乱**，并且从 1.5.0 起**实体本身会被替换成会动的小型结构**（房屋、废墟、哨塔等）；从 beta0.9.14 起联机房主的设置会同步给所有装了同版本模组的玩家。但对象本身的行为、属性、数值、AI、掉落完全不变。你看到的只是“长得不对、听起来不对”，实际效果仍是原对象。
+纯客户端模组：**把物品、实体、方块、粒子的外观和声音全部随机打乱**，**实体本身会被替换成会动的小型结构**（房屋、废墟、哨塔等）；但对象本身的行为、属性、数值、AI、掉落完全不变。你看到的只是“长得不对、听起来不对”，实际效果仍是原对象。
 
 > 详细图文说明书见 [`docs/使用说明书.md`](docs/使用说明书.md)。
 >
@@ -10,9 +10,6 @@
 
 - Fabric 1.21.1（Loader 0.20.1，Fabric API 0.116.18+1.21.1）
 
-两个加载器的成品 jar 都在 `dist/`：
-
-- `dist/itemchaos-fabric-1.21.1-beta0.9.14.jar`
 
 ## 截图
 
@@ -112,7 +109,7 @@ atural` | 自然方块 | 原木标签、`_wood` / `_log` / `_stem` / `_hyphae` �
 - 重抽后物品栏图标、手持、实体、方块、粒子、实体结构会立即刷新（会重建一次区块网格，可能有短暂卡顿）；
 - 关闭“启动随机化”后，每次启动模组默认关闭，进游戏后可用 `/itemchaos all on` 临时开启。
 
-## 红蘑菇解锁（beta0.9.14）
+## 红蘑菇解锁
 
 想让所有随机功能自己一个个打开，可以吃红蘑菇：
 
@@ -130,7 +127,7 @@ atural` | 自然方块 | 原木标签、`_wood` / `_log` / `_stem` / `_hyphae` �
 
 ![右键进食](docs/screenshots/eat.png)
 
-## 幻觉累积（beta0.9.14）
+## 幻觉累积
 
 红蘑菇越吃越上头（模组菜单里手动打开的开关不算）：
 
@@ -233,12 +230,6 @@ gradle :fabric:build
 # 产物：fabric/build/libs/itemchaos-fabric-beta0.9.14.jar
 ```
 
-## 联机同步（beta0.9.14，Fabric）
-
-- 单人开房间（LAN）时，**房主**的 `/itemchaos` 命令与模组菜单改动会通过自定义数据包广播给所有装了本模组的客户端，世界随机对所有玩家同时可见；
-- 加入的玩家进入时自动收到房主当前设置；普通玩家本地的菜单改动不会反向覆盖房主；
-- 蘑菇的幻觉、老电视滤镜、假 buff 仍只对**吃下蘑菇的玩家本人**可见（按 UUID 判定）；牛奶/死亡重置由房主结算后再同步；
-- 同步在 **Fabric 端**实现；同一房间的玩家需安装同版本模组。
 
 ## 已知限制
 
@@ -254,11 +245,5 @@ gradle :fabric:build
 - 服务器直接广播的“无实体位置音效”不替换。
 - **方块替身按透明类别配对**：不透明实心方块只和不透明实心方块互换；半透明/非实心方块（玻璃、树叶、花草、台阶、栅栏、火把等）只和同类互换，保持透明质感；告示牌（含悬挂告示牌）不参与替换。`/itemchaos status` 会给出对应警告，方块自身行为/掉落/硬度不变。
 
-## 已验证
 
-- Fabric 1.21.1 开发客户端（`runClientTest` + quickPlay）：命令生效、配置写回、物品/实体/方块/粒子替换、实体→结构替换、各分类与总开关即时生效。
-- 方块：`/itemchaos blocks off` 后墙体立即恢复原版，`on` 后立即重新随机；日志与截图（`docs/screenshots/blocks_on.png`）确认。
-- 粒子：日志确认 `item:flame -> netherite_pickaxe`、`rain -> fletching_table`、`heart -> glow_squid_ink` 等映射，粒子模式与物品贴图模式都生效。
-- 定时重抽：`/itemchaos auto 5` 后日志出现 `Item Chaos auto reshuffle, seed <new>`，间隔按设置执行。
-- `/itemchaos entityinfo minecraft:cow` 输出 `structure -> village/plains/houses/plains_small_house_1 (153 blocks)`，证明结构替身映射与命令可用。
 - 实体→结构：日志确认 `EntityChaos structure templates loaded: 4`，`entity.minecraft.cow`/`entity.minecraft.slime` 抽到 `ruined_portal/portal_1`（106 方块）并渲染在实体位置；`/itemchaos structures off` 后立即回到替身实体模型（见截图）。
